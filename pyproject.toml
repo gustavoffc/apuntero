@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apuntero"
+description = "Buscador local de apuntes que lleva a la página exacta"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = ["fastapi", "uvicorn", "pypdfium2>=5", "pillow", "numpy", "fastembed>=0.6"]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+apuntero = "apuntero.__main__:main"
+
+[tool.setuptools]
+packages = ["apuntero"]
+
+[tool.setuptools.package-data]
+apuntero = ["web/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "apuntero.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
